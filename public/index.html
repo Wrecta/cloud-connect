@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLOUD CONNECT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="logo">CC</div>
+    <h1>CLOUD CONNECT</h1>
+    <p>Connect with your people.</p>
+
+    <form id="authForm">
+      <input id="username" placeholder="Username"
+        minlength="3" maxlength="20" required>
+
+      <input id="password" type="password"
+        placeholder="Password (8 characters minimum)"
+        minlength="8" required>
+
+      <button id="authButton">Login</button>
+    </form>
+
+    <p id="authError" class="error"></p>
+
+    <button id="toggleAuth" class="link-button">
+      Create a new account
+    </button>
+  </div>
+</div>
+
+<div id="appScreen" class="app-screen hidden">
+  <aside class="sidebar">
+    <header class="side-header">
+      <div>
+        <h2>CLOUD CONNECT</h2>
+        <small id="myUsername"></small>
+      </div>
+       <div>
+  <button id="editProfileButton" class="logout">
+    Edit Profile
+  </button>
+  <button id="logoutButton" class="logout">
+    Logout
+  </button>
+</div>
+    </header>
+
+    <div class="search-area">
+      <input id="searchInput" placeholder="Search people...">
+    </div>
+
+    <div class="section-title">CHATS / PEOPLE</div>
+    <div id="userList" class="user-list"></div>
+  </aside>
+
+  <main class="chat-area">
+    <div id="emptyChat" class="empty-chat">
+      <div class="empty-icon">💬</div>
+      <h2>Your messages</h2>
+      <p>Select someone to start chatting.</p>
+    </div>
+
+    <section id="chatPanel" class="chat-panel hidden">
+      <header class="chat-header">
+        <div class="avatar" id="chatAvatar">?</div>
+        <div>
+          <strong id="chatName">Username</strong>
+          <small id="chatStatus">Offline</small>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="messageForm" class="message-form">
+        <input id="messageInput"
+          placeholder="Type a message..."
+          maxlength="2000" autocomplete="off" required>
+        <button type="submit">➤</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="profileModal" class="profile-modal hidden">
+  <div class="profile-card">
+    <h2>Edit Profile</h2>
+
+    <form id="profileForm">
+      <label>Display Name</label>
+      <input id="profileName"
+        maxlength="30" required>
+
+      <label>About Me</label>
+      <textarea id="profileBio"
+        maxlength="160"
+        placeholder="Tell people about yourself"></textarea>
+
+      <label>Profile Picture URL</label>
+      <input id="profileAvatar"
+        placeholder="https://example.com/photo.jpg">
+
+      <button type="submit">Save Profile</button>
+      <button type="button" id="closeProfile">
+        Cancel
+      </button>
+    </form>
+
+    <p id="profileError"></p>
+  </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

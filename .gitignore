@@ -1,0 +1,10 @@
+node_modules/
+.env
+db.json
+db-backup.json
+db.json.backup
+*.log
+*.backup
+*.phase*
+server.js.before-neon
+server.js.before-postgres
